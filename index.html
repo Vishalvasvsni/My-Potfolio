@@ -228,9 +228,9 @@ msg=message+'\n\nFrom: '+name+'\nEmail: '+email+(phone?'\nPhone: '+phone:'');
 $('mailto').href='mailto:vishalvasvani6@gmail.com?subject='+encodeURIComponent('Portfolio message from '+name)+'&body='+encodeURIComponent(msg);
 $('ready').hidden=true;btn.disabled=true;st.textContent='Sending your message...';
 try{const r=await fetch('https://formsubmit.co/ajax/vishalvasvani6@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name,email,phone,message,_subject:'Portfolio message from '+name,_honey:$('honey').value})});
-const d=await r.json();if(!r.ok||String(d.success)!=='true')throw 0;
+const d=await r.json();if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'status '+r.status);
 st.textContent='Thank you, your message has been sent.';$('form').reset()}
-catch(x){st.textContent='';$('ready').hidden=false;$('copy').textContent='Copy message'}
+catch(x){st.textContent='Reason: '+(x.message||'could not reach the form service');$('ready').hidden=false;$('copy').textContent='Copy message'}
 btn.disabled=false};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='Copied'}catch(e){$('fm').value=msg;$('fm').select();$('copy').textContent='Selected above'}};
 </script>
