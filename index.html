@@ -220,15 +220,15 @@ function pick(r){const ok=G.filter(d=>gives(d,r));btns.forEach((b,i)=>{b.setAttr
 pick('A+');
 const fs=document.querySelectorAll('[data-f]');
 fs.forEach(b=>b.onclick=()=>{fs.forEach(o=>o.setAttribute('aria-pressed',o===b));document.querySelectorAll('.tile').forEach(t=>t.hidden=b.dataset.f!=='all'&&t.dataset.k!==b.dataset.f)});
-// Sends through FormSubmit, which emails each message to the address in the URL
+// Sends through Web3Forms, which emails each message to the owner of this public access key
 let msg='';
 $('form').onsubmit=async e=>{e.preventDefault();
 const name=$('fn').value,email=$('fe').value,phone=$('fp').value,message=$('fm').value,btn=$('send'),st=$('status');
 msg=message+'\n\nFrom: '+name+'\nEmail: '+email+(phone?'\nPhone: '+phone:'');
 $('mailto').href='mailto:vishalvasvani6@gmail.com?subject='+encodeURIComponent('Portfolio message from '+name)+'&body='+encodeURIComponent(msg);
 $('ready').hidden=true;btn.disabled=true;st.textContent='Sending your message...';
-try{const r=await fetch('https://formsubmit.co/ajax/vishalvasvani6@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name,email,phone,message,_subject:'Portfolio message from '+name,_honey:$('honey').value})});
-const d=await r.json();if(!r.ok||String(d.success)!=='true')throw new Error(d.message||'status '+r.status);
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'6bec61c6-57b9-4dfd-9c54-a902ef00b093',name,email,phone,message,subject:'Portfolio message from '+name,from_name:'Portfolio website',botcheck:!!$('honey').value})});
+const d=await r.json();if(!r.ok||d.success!==true)throw new Error(d.message||(d.body&&d.body.message)||'status '+r.status);
 st.textContent='Thank you, your message has been sent.';$('form').reset()}
 catch(x){st.textContent='Reason: '+(x.message||'could not reach the form service');$('ready').hidden=false;$('copy').textContent='Copy message'}
 btn.disabled=false};
